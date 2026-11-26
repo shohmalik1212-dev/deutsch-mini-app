@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Deutsch 10 — Kunlik So'zlar</title>
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: var(--tg-theme-bg-color, #f4f6f9);
+            --card-bg: var(--tg-theme-secondary-bg-color, #ffffff);
+            --text-color: var(--tg-theme-text-color, #1e293b);
+            --hint-color: var(--tg-theme-hint-color, #64748b);
+            --btn-color: var(--tg-theme-button-color, #2563eb);
+            --btn-text: var(--tg-theme-button-text-color, #ffffff);
+            --border-color: rgba(148, 163, 184, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 16px;
+            padding-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .user-greeting {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .progress-badge {
+            background: var(--btn-color);
+            color: var(--btn-text);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #10b981;
+            width: 10%;
+            transition: width 0.3s ease;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .word-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .word-title {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .art-der { color: #2563eb; }
+        .art-die { color: #e11d48; }
+        .art-das { color: #16a34a; }
+        .art-verb { color: #d97706; }
+
+        .word-meta {
+            font-size: 13px;
+            color: var(--hint-color);
+            margin-top: 2px;
+        }
+
+        .word-translation {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .audio-btn {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--btn-color);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .audio-btn:active {
+            transform: scale(0.92);
+        }
+
+        .section-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--hint-color);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .example-box {
+            background: rgba(148, 163, 184, 0.08);
+            border-left: 3px solid var(--btn-color);
+            padding: 10px 12px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .example-de {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .example-uz {
+            font-size: 13px;
+            color: var(--hint-color);
+        }
+
+        .input-group {
+            margin-top: 12px;
+        }
+
+        textarea {
+            width: 100%;
+            background: var(--bg-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 15px;
+            resize: none;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--btn-color);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--btn-color);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .feedback-box {
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .feedback-success {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .feedback-warn {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .api-toggle {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--hint-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .api-modal {
+            display: none;
+            margin-top: 10px;
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .api-modal input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="user-greeting" id="greeting">Salom, O'rganuvchi! 👋</div>
+        <div class="progress-badge" id="stepBadge">1 / 10 so'z</div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <!-- So'z kartochkasi -->
+    <div class="card">
+        <div class="word-header">
+            <div>
+                <div class="word-title" id="wordTitle">der Alltag</div>
+                <div class="word-meta" id="wordMeta">Ko'plik: die Alltage • Ot (Masculinum)</div>
+            </div>
+            <button class="audio-btn" onclick="speakWord()" title="Talaffuzni eshitish">🔊</button>
+        </div>
+
+        <div class="word-translation" id="wordTranslation">Kundalik hayot, ish kunlari</div>
+
+        <div class="section-label">Namunaviy gaplar:</div>
+        <div id="examplesContainer"></div>
+    </div>
+
+    <!-- Amaliyot va AI Tekshiruv kartochkasi -->
+    <div class="card">
+        <div class="section-label">Amaliyot: Shu so'z bilan 2 ta gap tuzing</div>
+        <div class="input-group">
+            <textarea id="sentence1" rows="2" placeholder="1-gapni nemis tilida yozing..."></textarea>
+            <textarea id="sentence2" rows="2" placeholder="2-gapni nemis tilida yozing..."></textarea>
+        </div>
+
+        <button class="btn-primary" id="checkBtn" onclick="checkSentences()">✨ AI orqali tekshirish</button>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+    </div>
+
+    <!-- Navigatsiya -->
+    <div class="nav-buttons">
+        <button class="btn-secondary" id="prevBtn" onclick="changeWord(-1)">⬅️ Oldingi</button>
+        <button class="btn-secondary" id="nextBtn" onclick="changeWord(1)">Keyingi ➡️</button>
+    </div>
+
+    <!-- Gemini API Kalit sozlamasi (ixtiyoriy test uchun) -->
+    <div class="api-toggle" onclick="toggleApiModal()">⚙️ Gemini API kalitini ulash (haqiqiy AI tahlil uchun)</div>
+    <div class="api-modal" id="apiModal">
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy... (Google AI Studio kalitingiz)">
+        <button class="btn-primary" style="padding: 8px; font-size: 13px;" onclick="saveApiKey()">Saqlash</button>
+    </div>
+
+    <script>
+        // Telegram WebApp inicializatsiyasi
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            document.getElementById('greeting').innerText = `Salom, ${tg.initDataUnsafe.user.first_name}! 👋`;
+        }
+
+        // 1-kun uchun 10 ta so'zlar bazasi (A2-B1 daraja)
+        const dailyWords = [
+            {
+                article: "der",
+                word: "Alltag",
+                full: "der Alltag",
+                meta: "Ko'plik: die Alltage • Ot",
+                uz: "Kundalik hayot, odatiy kun",
+                examples: [
+                    { de: "Sport ist ein wichtiger Teil meines Alltags.", uz: "Sport mening kundalik hayotimning muhim qismidir." },
+                    { de: "Im Alltag habe ich leider wenig Freizeit.", uz: "Kundalik hayotda afsuski bo'sh vaqtim kam." }
+                ]
+            },
+            {
+                article: "verb",
+                word: "entscheiden",
+                full: "entscheiden",
+                meta: "entschied – hat entschieden • Fe'l",
+                uz: "Qaror qilmoq, hal qilmoq",
+                examples: [
+                    { de: "Wir müssen uns heute noch entscheiden.", uz: "Biz bugunoq bir qarorga kelishimiz kerak." },
+                    { de: "Er hat entschieden, in Deutschland zu studieren.", uz: "U Germaniyada o'qishga qaror qildi." }
+                ]
+            },
+            {
+                article: "die",
+                word: "Erfahrung",
+                full: "die Erfahrung",
+                meta: "Ko'plik: die Erfahrungen • Ot",
+                uz: "Tajriba, ko'nikma",
+                examples: [
+                    { de: "Sie hat viel Erfahrung in diesem Beruf.", uz: "Uning bu kasbda tajribasi katta." },
+                    { de: "Das war eine sehr gute Erfahrung für mich.", uz: "Bu men uchun juda yaxshi tajriba bo'ldi." }
+                ]
+            },
+            {
+                article: "das",
+                word: "Ziel",
+                full: "das Ziel",
+                meta: "Ko'plik: die Ziele • Ot",
+                uz: "Maqsad, manzil",
+                examples: [
+                    { de: "Mein größtes Ziel ist es, fließend Deutsch zu sprechen.", uz: "Mening eng katta maqsadim — nemis tilida ravon gapirish." },
+                    { de: "Wir haben unser Ziel fast erreicht.", uz: "Biz maqsadimizga deyarli yetdik." }
+                ]
+            },
+            {
+                article: "verb",
+                word: "empfehlen",
+                full: "empfehlen",
+                meta: "empfahl – hat empfohlen • Fe'l",
+                uz: "Tavsiya qilmoq, maslahat bermoq",
+                examples: [
+                    { de: "Können Sie mir ein gutes Buch empfehlen?", uz: "Menga yaxshi bir kitob tavsiya qila olasizmi?" },
+                    { de: "Der Arzt hat mir mehr Bewegung empfohlen.", uz: "Shifokor menga ko'proq harakat qilishni tavsiya qildi." }
+                ]
+            },
+            {
+                article: "die",
+                word: "Möglichkeit",
+                full: "die Möglichkeit",
+                meta: "Ko'plik: die Möglichkeiten • Ot",
+                uz: "Imkoniyat, ehtimollik",
+                examples: [
+                    { de: "Es gibt viele Möglichkeiten, online zu lernen.", uz: "Onlayn o'rganish uchun ko'plab imkoniyatlar mavjud." },
+                    { de: "Ich habe leider keine andere Möglichkeit.", uz: "Menda afsuski boshqa imkoniyat yo'q." }
+                ]
+            },
+            {
+                article: "der",
+                word: "Unterschied",
+                full: "der Unterschied",
+                meta: "Ko'plik: die Unterschiede • Ot",
+                uz: "Farq, tafovut",
+                examples: [
+                    { de: "Gibt es einen großen Unterschied zwischen diesen Wörtern?", uz: "Bu so'zlar orasida katta farq bormi?" },
+                    { de: "Der Unterschied ist sofort sichtbar.", uz: "Farq darhol ko'zga tashlanadi." }
+                ]
+            },
+            {
+                article: "verb",
+                word: "vergleichen",
+                full: "vergleichen",
+                meta: "verglich – hat verglichen • Fe'l",
+                uz: "Taqqoslamoq, solishtirmoq",
+                examples: [
+                    { de: "Man sollte die Preise vor dem Kauf vergleichen.", uz: "Sotib olishdan oldin narxlarni solishtirish kerak." },
+                    { de: "Vergleiche dich nicht immer mit anderen!", uz: "O'zingni har doim boshqalar bilan solishtirma!" }
+                ]
+            },
+            {
+                article: "das",
+                word: "Ergebnis",
+                full: "das Ergebnis",
+                meta: "Ko'plik: die Ergebnisse • Ot",
+                uz: "Natija, xulosa",
+                examples: [
+                    { de: "Wir warten noch auf das Ergebnis der Prüfung.", uz: "Biz hali ham imtihon natijasini kutyapmiz." },
+                    { de: "Das Ergebnis hat alle überrascht.", uz: "Natija hammani hayratda qoldirdi." }
+                ]
+            },
+            {
+                article: "die",
+                word: "Verantwortung",
+                full: "die Verantwortung",
+                meta: "Ko'plik: (kam ishlatiladi) • Ot",
+                uz: "Mas'uliyat, javobgarlik",
+                examples: [
+                    { de: "Eltern tragen eine große Verantwortung für ihre Kinder.", uz: "Ota-onalar farzandlari uchun katta mas'uliyatni o'z zimmalariga oladilar." },
+                    { de: "Er übernimmt gerne die Verantwortung im Team.", uz: "U jamoada mas'uliyatni mamnuniyat bilan o'z zimmasiga oladi." }
+                ]
+            }
+        ];
+
+        let currentIndex = 0;
+        let userAnswers = {}; // Har bir so'z uchun yozilgan gaplarni saqlash
+
+        function renderWord() {
+            const item = dailyWords[currentIndex];
+            const titleEl = document.getElementById('wordTitle');
+            
+            titleEl.innerText = item.full;
+            titleEl.className = 'word-title ' + (
+                item.article === 'der' ? 'art-der' :
+                item.article === 'die' ? 'art-die' :
+                item.article === 'das' ? 'art-das' : 'art-verb'
+            );
+
+            document.getElementById('wordMeta').innerText = item.meta;
+            document.getElementById('wordTranslation').innerText = item.uz;
+            document.getElementById('stepBadge').innerText = `${currentIndex + 1} / ${dailyWords.length} so'z`;
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / dailyWords.length) * 100}%`;
+
+            // Namunaviy gaplarni chiqarish
+            const exContainer = document.getElementById('examplesContainer');
+            exContainer.innerHTML = '';
+            item.examples.forEach((ex, idx) => {
+                exContainer.innerHTML += `
+                    <div class="example-box">
+                        <div>
+                            <div class="example-de">${ex.de}</div>
+                            <div class="example-uz">${ex.uz}</div>
+                        </div>
+                        <button class="audio-btn" style="width:32px; height:32px; font-size:14px;" onclick="speakText('${ex.de.replace(/'/g, "\\'")}')">🔊</button>
+                    </div>
+                `;
+            });
+
+            // Oldin yozilgan javoblarni tiklash
+            const saved = userAnswers[currentIndex] || { s1: '', s2: '', feedback: '' };
+            document.getElementById('sentence1').value = saved.s1;
+            document.getElementById('sentence2').value = saved.s2;
+            
+            const fbBox = document.getElementById('feedbackBox');
+            if (saved.feedback) {
+                fbBox.innerHTML = saved.feedback;
+                fbBox.style.display = 'block';
+            } else {
+                fbBox.style.display = 'none';
+            }
+
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').innerText = currentIndex === dailyWords.length - 1 ? "Yakunlash 🎉" : "Keyingi ➡️";
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Brauzeringiz ovozli o'qishni qo'llab-quvvatlamaydi.");
+            }
+        }
+
+        function speakWord() {
+            speakText(dailyWords[currentIndex].full);
+        }
+
+        function changeWord(step) {
+            saveCurrentInputs();
+            if (currentIndex + step >= 0 && currentIndex + step < dailyWords.length) {
+                currentIndex += step;
+                renderWord();
+            } else if (currentIndex + step === dailyWords.length) {
+                if (tg.showAlert) {
+                    tg.showAlert("Tabriklaymiz! Bugungi 10 ta so'z va mashqlarni yakunladingiz! 🎉");
+                } else {
+                    alert("Tabriklaymiz! Bugungi 10 ta so'z va mashqlarni yakunladingiz! 🎉");
+                }
+            }
+        }
+
+        function saveCurrentInputs() {
+            userAnswers[currentIndex] = {
+                s1: document.getElementById('sentence1').value,
+                s2: document.getElementById('sentence2').value,
+                feedback: document.getElementById('feedbackBox').innerHTML
+            };
+        }
+
+        function toggleApiModal() {
+            const modal = document.getElementById('apiModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+            document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('apiKeyInput').value.trim();
+            localStorage.setItem('gemini_api_key', key);
+            document.getElementById('apiModal').style.display = 'none';
+            alert("API kalit saqlandi! Endi AI haqiqiy grammatik tahlil qiladi.");
+        }
+
+        async function checkSentences() {
+            const s1 = document.getElementById('sentence1').value.trim();
+            const s2 = document.getElementById('sentence2').value.trim();
+            const fbBox = document.getElementById('feedbackBox');
+            const btn = document.getElementById('checkBtn');
+            const currentWord = dailyWords[currentIndex];
+
+            if (!s1 || !s2) {
+                fbBox.className = 'feedback-box feedback-warn';
+                fbBox.innerHTML = "⚠️ Iltimos, avval har ikkala maydonga ham gap yozing.";
+                fbBox.style.display = 'block';
+                return;
+            }
+
+            const apiKey = localStorage.getItem('gemini_api_key');
+
+            // Agar Gemini API kalit ulangan bo'lsa — haqiqiy AI tekshiruv
+            if (apiKey) {
+                btn.disabled = true;
+                btn.innerText = "⏳ AI tahlil qilmoqda...";
+                fbBox.style.display = 'none';
+
+                const prompt = `Sen tajribali nemis tili o'qituvchisisan. O'quvchi "${currentWord.full}" (${currentWord.uz}) so'zini ishlatib 2 ta nemischa gap tuzdi:
+1-gap: "${s1}"
+2-gap: "${s2}"
+
+Vazifang:
+1. Har bir gapda "${currentWord.word}" so'zi (yoki uning to'g'ri tuslangan/turlangan shakli) ishlatilganini tekshir.
+2. Grammatik xatolarni (artikl, kelishik, fe'l o'rni, imlo) aniq va qisqa qilib O'ZBEK tilida tushuntir.
+3. Agar xato bo'lsa, to'g'ri va tabiiy variantini yozib ber. Agar xato bo'lmasa, maqtab qo'y.
+Javobni faqat HTML formatida (<b>, <br> teglari bilan, ortiqcha kirish so'zlarisiz, lo'nda) qaytar.`;
+
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }]
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (data.candidates && data.candidates[0]) {
+                        const aiText = data.candidates[0].content.parts[0].text.replace(/```html|```/g, '');
+                        fbBox.className = 'feedback-box feedback-success';
+                        fbBox.innerHTML = aiText;
+                    } else {
+                        throw new Error("API javob bermadi");
+                    }
+                } catch (err) {
+                    fbBox.className = 'feedback-box feedback-warn';
+                    fbBox.innerHTML = "❌ API bilan bog'lanishda xatolik yuz berdi. Kalit to'g'riligini tekshiring.";
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = "✨ AI orqali tekshirish";
+                    fbBox.style.display = 'block';
+                    saveCurrentInputs();
+                }
+                return;
+            }
+
+            // API kalitsiz tezkor mahalliy tekshiruv (Demo rejim)
+            let report = "";
+            const stem = currentWord.word.toLowerCase().slice(0, 5); // So'z o'zagini tekshirish
+
+            [s1, s2].forEach((sentence, index) => {
+                let issues = [];
+                if (!sentence.toLowerCase().includes(stem)) {
+                    issues.push(`<b>"${currentWord.word}"</b> so'zi ishlatilmagan ko'rinadi.`);
+                }
+                if (sentence[0] !== sentence[0].toUpperCase()) {
+                    issues.push("Gap bosh harf bilan boshlanishi kerak.");
+                }
+                if (!/[.!?]$/.test(sentence)) {
+                    issues.push("Gap oxiriga tinish belgisi (. ! ?) qo'ying.");
+                }
+
+                if (issues.length === 0) {
+                    report += `✅ <b>${index + 1}-gap:</b> Tuzilishi yaxshi! (To'liq grammatik tahlil uchun pastdan Gemini API kalitini ulang)<br><br>`;
+                } else {
+                    report += `⚠️ <b>${index + 1}-gapda e'tibor bering:</b> ${issues.join(" ")}<br><br>`;
+                }
+            });
+
+            fbBox.className = 'feedback-box feedback-success';
+            fbBox.innerHTML = report;
+            fbBox.style.display = 'block';
+            saveCurrentInputs();
+        }
+
+        // Dastlabki so'zni yuklash
+        renderWord();
+    </script>
+</body>
+</html>
